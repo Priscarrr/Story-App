@@ -1,0 +1,2 @@
+APP_URL=<https://vermillion-figolla-7200d8.netlify.app/#/login>
+MAP_SERVICE_API_KEY=<api_key>

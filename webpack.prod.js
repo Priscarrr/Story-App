@@ -1,0 +1,26 @@
+const common = require("./webpack.common.js");
+const { merge } = require("webpack-merge");
+const { CleanWebpackPlugin } = require("clean-webpack-plugin");
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
+const path = require("path");
+const { InjectManifest } = require("workbox-webpack-plugin");
+
+module.exports = merge(common, {
+  mode: "production",
+  module: {
+    rules: [
+      {
+        test: /\.css$/,
+        use: [MiniCssExtractPlugin.loader, "css-loader"],
+      },
+    ],
+  },
+  plugins: [
+    new CleanWebpackPlugin(),
+    new MiniCssExtractPlugin(),
+    new InjectManifest({
+      swSrc: "./src/scripts/sw.js", // path ke file service worker kamu
+      swDest: "sw.bundle.js", // hasil build SW
+    }),
+  ],
+});
